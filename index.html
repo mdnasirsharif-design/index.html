@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Final Note</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffffff 100%);
+            font-family: 'Poppins', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; overflow: hidden;
+            transition: background 2s ease;
+        }
+
+        /* Falling Flowers */
+        .flower {
+            position: absolute; top: -50px; font-size: 20px;
+            user-select: none; pointer-events: none;
+            animation: fall linear forwards; z-index: 1;
+        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        /* Welcome Animation */
+        #welcome-screen {
+            position: absolute; text-align: center; z-index: 10;
+            animation: welcomeEffect 5s forwards;
+        }
+        #welcome-screen h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 8vw, 3.5rem); color: #ff4d6d;
+        }
+        @keyframes welcomeEffect {
+            0% { opacity: 0; transform: scale(0.8); }
+            20% { opacity: 1; transform: scale(1); }
+            80% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        /* The Main Box (Cloud Shape) - Fixed Animation */
+        .fur-cloud {
+            display: none; width: 95%; max-width: 750px; height: 80vh;
+            background: white; border-radius: 40px 100px 40px 100px;
+            box-shadow: 0 15px 45px rgba(255, 77, 109, 0.3);
+            padding: 40px; position: relative; flex-direction: column;
+            align-items: center; border: 8px solid #fff; z-index: 5;
+            transition: all 1s ease-in-out;
+            animation: letterEntry 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes letterEntry {
+            from { opacity: 0; transform: translateY(100px) scale(0.8); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* HTML Message Entry Animation */
+        .html-entry {
+            animation: htmlBoxPop 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes htmlBoxPop {
+            0% { opacity: 0; transform: scale(0.5) rotate(-5deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        #msg-container {
+            overflow-y: auto; width: 100%; height: 70%;
+            padding: 15px; font-size: 1.05rem; line-height: 1.7; color: #333;
+        }
+
+        #scroll-arrow { font-size: 2.5rem; color: #ff4d6d; animation: bounce 1.2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+
+        /* Buttons Style */
+        .pink-btn {
+            background: linear-gradient(135deg, #ffccd5 0%, #ff4d6d 100%);
+            border: none; padding: 12px 40px; border-radius: 50px;
+            color: white; font-weight: bold; font-size: 1.1rem; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            margin-top: 15px;
+        }
+
+        #next-btn { display: none; }
+        #end-btn { display: none; position: absolute; bottom: 30px; z-index: 100; transition: all 0.3s ease; }
+
+        /* Marvel Fade / Dust Effect */
+        .snap-fade {
+            animation: snapOut 2.5s forwards;
+            pointer-events: none;
+        }
+        @keyframes snapOut {
+            0% { opacity: 1; filter: blur(0); }
+            100% { opacity: 0; filter: blur(20px); transform: translateY(-50px) scale(1.1); }
+        }
+
+        /* Final Goodnight Text */
+        #final-gn {
+            display: none; position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Dancing Script', cursive; font-size: 4rem;
+            color: white; text-align: center; z-index: 200;
+            animation: gnFadeIn 3s forwards;
+        }
+        @keyframes gnFadeIn { 0% { opacity: 0; transform: translate(-50%, -40%); } 100% { opacity: 1; transform: translate(-50%, -50%); } }
+
+        .dark-mode { background: #000 !important; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: #ff4d6d; border-radius: 10px; }
+    </style>
+</head>
+<body onclick="playMusic()">
+
+    <audio id="bg-music" loop>
+        <source src="Interlinked (Ambient).mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="welcome-screen">
+        <h1>Welcome to the Final Surprise... ❤️</h1>
+    </div>
+
+    <div class="fur-cloud" id="main-cloud">
+        <div id="msg-container">
+            <div id="content-area">
+                <h2 style="font-family: 'Dancing Script'; color: #ff4d6d; text-align: center;">The Final Note</h2>
+                <p><b>Subject: A little piece of my heart...</b></p>
+                <p>First of all, thank you. Thank you for even clicking this link aur apna thoda sa time nikal kar use dekhne ke liye jo maine tumhare liye banaya hai. Agar isme koi glitch aaya ho, toh please forgive me—ye mera first time tha itni mehnat karke kuch create karne ka. Scratch se banane mein mujhe 4 din lage, par tumhare liye ye sab worth it tha.</p>
+                <p>I need to say I'm sorry. I know things got ugly the other day. Main hurt tha aur confused bhi, isliye main wo banne ki koshish kar raha tha jo main hu hi nahi. I was trying to be that "toxic" guy kyunki mujhe laga shayad tumhe waisa hi ladka chahiye. But that isn't me. I am just a guy who cares too much.</p>
+                <p>Maine galtiyan ki hain. But kya "gunhegaar" hone ka matlab ye hai ki I don't deserve to love you? Mera pyaar ab sirf ek crush nahi raha—it’s Ishq now.</p>
+                <p>The truth is, I can't just "move on." Especially after everything you’ve been through recently... my heart wouldn't let me walk away. Mujhe tumhare liye efforts dene mein koi sharam nahi aati, balki khushi milti hai. I don’t want to compare myself to anyone; main bas tumhari life ke har empty space ko happiness se bharna chahta hu.</p>
+                <p>Honestly, ye ek proposal hi hai. Ye gift, ye mehnat, ye sab kuch tumhe propose karne ke liye hi tha. I know shayad tum accept nahi karogi, but phir bhi socha bhej du... kyunki mere dil mein jo tha, wo tum tak pahuchna zaroori tha.</p>
+                <p>I love you—every minute, every second, every heartbeat.</p>
+                <p><b>"Hazir hu mai, tumhara hi hu mai..."</b></p>
+                <p><i>Yours always, Wahi purana main... Waiting for even a 0.0000000001% chance to be yours.</i></p>
+            </div>
+        </div>
+
+        <div id="scroll-arrow">↓</div>
+        <button id="next-btn" class="pink-btn">Next Step ✨</button>
+        <button id="end-btn" class="pink-btn">End It? 💔</button>
+    </div>
+
+    <h1 id="final-gn">Goodnight, Mantasha. ❤️</h1>
+
+    <script>
+        const cloud = document.getElementById('main-cloud');
+        const container = document.getElementById('msg-container');
+        const nextBtn = document.getElementById('next-btn');
+        const endBtn = document.getElementById('end-btn');
+        const arrow = document.getElementById('scroll-arrow');
+        const content = document.getElementById('content-area');
+        const finalGn = document.getElementById('final-gn');
+        const music = document.getElementById('bg-music');
+        let moveCount = 0;
+        let isMusicPlaying = false;
+
+        // Music Play Function with Fade-In
+        function startMusic() {
+            if (!isMusicPlaying) {
+                music.volume = 0;
+                music.play().catch(() => {
+                    console.log("Interaction required to play music");
+                });
+                
+                let vol = 0;
+                let fadeIn = setInterval(() => {
+                    if (vol < 0.35) { // 35% Volume limit
+                        vol += 0.05;
+                        music.volume = vol;
+                    } else {
+                        clearInterval(fadeIn);
+                    }
+                }, 200);
+                isMusicPlaying = true;
+            }
+        }
+
+        // Flower Generator
+        setInterval(() => {
+            const flower = document.createElement('div');
+            flower.classList.add('flower'); flower.innerHTML = '🌸';
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(flower);
+            setTimeout(() => flower.remove(), 5000);
+        }, 300);
+
+        // Transition to Cloud (Welcome finishes after 5s)
+        setTimeout(() => {
+            startMusic(); // Song starts here with fade-in
+            document.body.classList.add('dark-mode');
+            cloud.style.display = 'flex';
+        }, 5000);
+
+        // Scroll Check
+        container.onscroll = () => {
+            if (container.scrollHeight - container.scrollTop <= container.clientHeight + 40) {
+                nextBtn.style.display = 'block';
+                arrow.style.display = 'none';
+            }
+        };
+
+        // Switch to HTML Message with Animation
+        nextBtn.onclick = () => {
+            cloud.classList.add('html-entry');
+            content.style.opacity = 0;
+            setTimeout(() => {
+                content.innerHTML = `
+                    <h2 style="color: #ff4d6d; font-family: 'Dancing Script'; text-align: center;">Hi Mantasha!</h2>
+                    <p>I am the <b>HTML code</b> of this page. Nasir spent 4 sleepless nights coding me from scratch. He didn't use any shortcut, because for him, you are worth every second.</p>
+                    <p>He's a guy who cares too much, and his love is 100% real. Please, think about it one last time. He's waiting for you.</p>
+                `;
+                content.style.opacity = 1;
+                content.style.transition = "opacity 1s";
+            }, 500);
+
+            nextBtn.remove();
+            setTimeout(() => { endBtn.style.display = 'block'; }, 3000);
+        };
+
+        // Button Game
+        endBtn.onmouseover = () => {
+            if (moveCount < 6) {
+                const rect = cloud.getBoundingClientRect();
+                const btnW = endBtn.offsetWidth;
+                const btnH = endBtn.offsetHeight;
+                
+                const minX = 40;
+                const maxX = rect.width - btnW - 40;
+                const minY = rect.height - 200; 
+                const maxY = rect.height - btnH - 40;
+                
+                const randomX = Math.random() * (maxX - minX) + minX;
+                const randomY = Math.random() * (maxY - minY) + minY;
+                
+                endBtn.style.position = 'absolute';
+                endBtn.style.left = randomX + 'px';
+                endBtn.style.top = randomY + 'px';
+                endBtn.innerText = "Love Never Ends! ❤️";
+                moveCount++;
+            }
+        };
+
+        // 7th Click - Marvel Style Snap
+        endBtn.onclick = () => {
+            if (moveCount >= 6) {
+                cloud.classList.add('snap-fade');
+                document.querySelectorAll('.flower').forEach(f => f.classList.add('snap-fade'));
+                
+                setTimeout(() => {
+                    cloud.style.display = 'none';
+                    finalGn.style.display = 'block';
+                }, 2000);
+
+                setTimeout(() => { window.close(); }, 7000);
+            }
+        };
+
+        // Helper to handle browser autoplay policies
+        function playMusic() { startMusic(); }
+    </script>
+</body>
+</html>
