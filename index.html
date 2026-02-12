@@ -9,11 +9,27 @@
         * { box-sizing: border-box; }
         body {
             margin: 0; padding: 0;
-            background: linear-gradient(135deg, #fff0f3 0%, #ffffff 100%);
+            background: #fff0f3;
             font-family: 'Poppins', sans-serif;
             display: flex; justify-content: center; align-items: center;
             height: 100vh; overflow: hidden;
             transition: background 2s ease;
+        }
+
+        /* Fixed Fade-In Animation for Entry */
+        .fade-in-anim {
+            opacity: 0;
+            animation: fadeInNow 2s ease-out forwards;
+        }
+        @keyframes fadeInNow {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #music-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: white; z-index: 1000; display: flex;
+            justify-content: center; align-items: center; flex-direction: column;
         }
 
         /* Falling Flowers */
@@ -26,9 +42,10 @@
 
         /* Welcome Animation */
         #welcome-screen {
-            position: absolute; text-align: center; z-index: 10;
-            animation: welcomeEffect 5s forwards;
+            display: none; position: absolute; text-align: center; z-index: 10;
         }
+        .welcome-active { animation: welcomeEffect 5s forwards; display: block !important; }
+        
         #welcome-screen h1 {
             font-family: 'Dancing Script', cursive;
             font-size: clamp(2rem, 8vw, 3.5rem); color: #ff4d6d;
@@ -40,7 +57,7 @@
             100% { opacity: 0; visibility: hidden; }
         }
 
-        /* The Main Box (Cloud Shape) - Fixed Animation */
+        /* The Main Box */
         .fur-cloud {
             display: none; width: 95%; max-width: 750px; height: 80vh;
             background: white; border-radius: 40px 100px 40px 100px;
@@ -50,15 +67,13 @@
             transition: all 1s ease-in-out;
             animation: letterEntry 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
-
         @keyframes letterEntry {
             from { opacity: 0; transform: translateY(100px) scale(0.8); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* HTML Message Entry Animation */
         .html-entry {
-            animation: htmlBoxPop 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            animation: htmlBoxPop 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important;
         }
         @keyframes htmlBoxPop {
             0% { opacity: 0; transform: scale(0.5) rotate(-5deg); }
@@ -73,29 +88,23 @@
         #scroll-arrow { font-size: 2.5rem; color: #ff4d6d; animation: bounce 1.2s infinite; }
         @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
 
-        /* Buttons Style */
         .pink-btn {
             background: linear-gradient(135deg, #ffccd5 0%, #ff4d6d 100%);
             border: none; padding: 12px 40px; border-radius: 50px;
             color: white; font-weight: bold; font-size: 1.1rem; cursor: pointer;
             box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
-            margin-top: 15px;
+            transition: all 0.5s ease;
         }
 
-        #next-btn { display: none; }
-        #end-btn { display: none; position: absolute; bottom: 30px; z-index: 100; transition: all 0.3s ease; }
+        #next-btn { display: none; margin-top: 15px; }
+        #end-btn { display: none; position: absolute; bottom: 30px; z-index: 100; }
 
-        /* Marvel Fade / Dust Effect */
-        .snap-fade {
-            animation: snapOut 2.5s forwards;
-            pointer-events: none;
-        }
+        .snap-fade { animation: snapOut 2.5s forwards; pointer-events: none; }
         @keyframes snapOut {
             0% { opacity: 1; filter: blur(0); }
             100% { opacity: 0; filter: blur(20px); transform: translateY(-50px) scale(1.1); }
         }
 
-        /* Final Goodnight Text */
         #final-gn {
             display: none; position: fixed; top: 50%; left: 50%;
             transform: translate(-50%, -50%);
@@ -110,7 +119,14 @@
         ::-webkit-scrollbar-thumb { background: #ff4d6d; border-radius: 10px; }
     </style>
 </head>
-<body onclick="playMusic()">
+<body>
+
+    <div id="music-overlay">
+        <h1 class="fade-in-anim" style="font-family: 'Dancing Script'; color: #ff4d6d;">For Mantasha...</h1>
+        <div class="fade-in-anim" style="animation-delay: 0.8s;">
+            <button class="pink-btn" onclick="startEverything()">Click to Start ✨</button>
+        </div>
+    </div>
 
     <audio id="bg-music" loop>
         <source src="Interlinked (Ambient).mp3" type="audio/mpeg">
@@ -138,7 +154,7 @@
 
         <div id="scroll-arrow">↓</div>
         <button id="next-btn" class="pink-btn">Next Step ✨</button>
-        <button id="end-btn" class="pink-btn">End It? 💔</button>
+        <button id="end-btn" class="pink-btn">End of Love? 💔</button>
     </div>
 
     <h1 id="final-gn">Goodnight, Mantasha. ❤️</h1>
@@ -152,31 +168,27 @@
         const content = document.getElementById('content-area');
         const finalGn = document.getElementById('final-gn');
         const music = document.getElementById('bg-music');
+        const overlay = document.getElementById('music-overlay');
+        const welcome = document.getElementById('welcome-screen');
         let moveCount = 0;
-        let isMusicPlaying = false;
 
-        // Music Play Function with Fade-In
-        function startMusic() {
-            if (!isMusicPlaying) {
-                music.volume = 0;
-                music.play().catch(() => {
-                    console.log("Interaction required to play music");
-                });
-                
-                let vol = 0;
-                let fadeIn = setInterval(() => {
-                    if (vol < 0.35) { // 35% Volume limit
-                        vol += 0.05;
-                        music.volume = vol;
-                    } else {
-                        clearInterval(fadeIn);
-                    }
-                }, 200);
-                isMusicPlaying = true;
-            }
+        function startEverything() {
+            overlay.style.display = 'none';
+            welcome.classList.add('welcome-active');
+            music.volume = 0;
+            music.play();
+            let vol = 0;
+            let fadeIn = setInterval(() => {
+                if (vol < 0.35) { vol += 0.05; music.volume = vol; } 
+                else { clearInterval(fadeIn); }
+            }, 200);
+
+            setTimeout(() => {
+                document.body.classList.add('dark-mode');
+                cloud.style.display = 'flex';
+            }, 5000);
         }
 
-        // Flower Generator
         setInterval(() => {
             const flower = document.createElement('div');
             flower.classList.add('flower'); flower.innerHTML = '🌸';
@@ -186,14 +198,6 @@
             setTimeout(() => flower.remove(), 5000);
         }, 300);
 
-        // Transition to Cloud (Welcome finishes after 5s)
-        setTimeout(() => {
-            startMusic(); // Song starts here with fade-in
-            document.body.classList.add('dark-mode');
-            cloud.style.display = 'flex';
-        }, 5000);
-
-        // Scroll Check
         container.onscroll = () => {
             if (container.scrollHeight - container.scrollTop <= container.clientHeight + 40) {
                 nextBtn.style.display = 'block';
@@ -201,8 +205,9 @@
             }
         };
 
-        // Switch to HTML Message with Animation
         nextBtn.onclick = () => {
+            cloud.classList.remove('html-entry');
+            void cloud.offsetWidth;
             cloud.classList.add('html-entry');
             content.style.opacity = 0;
             setTimeout(() => {
@@ -214,51 +219,29 @@
                 content.style.opacity = 1;
                 content.style.transition = "opacity 1s";
             }, 500);
-
             nextBtn.remove();
             setTimeout(() => { endBtn.style.display = 'block'; }, 3000);
         };
 
-        // Button Game
-        endBtn.onmouseover = () => {
-            if (moveCount < 6) {
-                const rect = cloud.getBoundingClientRect();
-                const btnW = endBtn.offsetWidth;
-                const btnH = endBtn.offsetHeight;
-                
-                const minX = 40;
-                const maxX = rect.width - btnW - 40;
-                const minY = rect.height - 200; 
-                const maxY = rect.height - btnH - 40;
-                
-                const randomX = Math.random() * (maxX - minX) + minX;
-                const randomY = Math.random() * (maxY - minY) + minY;
-                
-                endBtn.style.position = 'absolute';
-                endBtn.style.left = randomX + 'px';
-                endBtn.style.top = randomY + 'px';
+        endBtn.onclick = () => {
+            if (moveCount === 0) {
+                // FIRST CLICK: Smoothly move up and change text
+                endBtn.style.bottom = '70%'; 
+                endBtn.style.left = '50%';
+                endBtn.style.transform = 'translateX(-50%)';
                 endBtn.innerText = "Love Never Ends! ❤️";
                 moveCount++;
-            }
-        };
-
-        // 7th Click - Marvel Style Snap
-        endBtn.onclick = () => {
-            if (moveCount >= 6) {
+            } else {
+                // SECOND CLICK: Snap effect
                 cloud.classList.add('snap-fade');
                 document.querySelectorAll('.flower').forEach(f => f.classList.add('snap-fade'));
-                
                 setTimeout(() => {
                     cloud.style.display = 'none';
                     finalGn.style.display = 'block';
                 }, 2000);
-
                 setTimeout(() => { window.close(); }, 7000);
             }
         };
-
-        // Helper to handle browser autoplay policies
-        function playMusic() { startMusic(); }
     </script>
 </body>
 </html>
